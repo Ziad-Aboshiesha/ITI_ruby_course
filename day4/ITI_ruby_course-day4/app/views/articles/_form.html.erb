@@ -1,0 +1,62 @@
+<%= form_with(model: article) do |form| %>
+  <% if article.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(article.errors.count, "error") %> prohibited this article from being saved:</h2>
+
+      <ul>
+        <% article.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :body, style: "display: block" %>
+    <%= form.textarea :body %>
+  </div>
+
+  <div>
+    <%= form.label :user_id, style: "display: block" %>
+    <%= form.text_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.label :is_public, style: "display: block" %>
+    <%= form.checkbox :is_public %>
+  </div>
+
+  <div>
+    <%= form.label :reports_count, style: "display: block" %>
+    <%= form.number_field :reports_count %>
+  </div>
+
+  <div>
+    <%= form.label :default, style: "display: block" %>
+    <%= form.text_field :default %>
+  </div>
+
+  <div>
+    <%= form.label :0, style: "display: block" %>
+    <%= form.text_field :0 %>
+  </div>
+
+  <div>
+    <%= form.label :status, style: "display: block" %>
+    <%= form.text_field :status %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+  
+  <div>
+    <%= form.label :image, style: "display: block" %>
+    <%= form.file_field :image %>
+  </div>
+<% end %>

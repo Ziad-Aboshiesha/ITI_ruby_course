@@ -1,0 +1,18 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @article %>
+
+<div>
+  <%= link_to "Edit this article", edit_article_path(@article) %> |
+  <%= link_to "Back to articles", articles_path %>
+
+  <%= button_to "Destroy this article", @article, method: :delete %>
+</div>
+<% if @article.image.attached? %>
+    <%= image_tag @article.image, style: "max-width: 300px;" %>
+  <% end %>
+
+  <%# Anyone logged in can report an article if it's not theirs %>
+  <% if user_signed_in? && @article.user != current_user %>
+    <%= button_to "Report Article", report_article_path(@article), method: :post %>
+  <% end %>
